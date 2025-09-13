@@ -1,0 +1,341 @@
+        /* --- General Resets & Base Styles --- */
+        * {
+            box-sizing: border-box; /* Memastikan padding dan border disertakan dalam lebar/tinggi elemen */
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Animasi scroll saat klik link anchor */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Menggunakan font Poppins dari Google Fonts */
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6; /* Latar belakang halaman yang sedikit abu-abu */
+            display: flex; /* Untuk layout footer di paling bawah */
+            flex-direction: column; /* Untuk layout footer di paling bawah */
+            min-height: 100vh; /* Memastikan body mengambil tinggi penuh viewport */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto; /* Menengahkan konten */
+            padding: 0 20px; /* Padding samping untuk konten */
+        }
+
+        h1, h2, h3, h4 {
+            color: #2c3e50; /* Warna judul yang lebih gelap */
+            margin-bottom: 15px;
+            font-weight: 600; /* Sedikit lebih tebal */
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #3498db; /* Warna link standar */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #2980b9;
+        }
+
+        img {
+            max-width: 100%; /* Memastikan gambar responsif */
+            height: auto;
+            display: block; /* Menghilangkan spasi ekstra di bawah gambar */
+        }
+
+        /* --- Header Styles --- */
+        header {
+            background-color: #ffffff;
+            color: #2c3e50;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Untuk responsivitas */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex; /* Menu navigasi horizontal */
+            gap: 25px; /* Jarak antar item menu */
+        }
+
+        nav a {
+            color: #555;
+            font-weight: 500;
+            font-size: 1.1em;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #3498db;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s ease-in-out;
+        }
+
+        nav a:hover::after,
+        nav a.active::after { /* Tambahkan kelas 'active' pada link halaman saat ini jika diinginkan */
+            width: 100%;
+        }
+
+        /* --- Main Content & Sections --- */
+        main {
+            flex-grow: 1; /* Konten utama akan mengambil sisa ruang yang tersedia, mendorong footer ke bawah */
+        }
+
+        section {
+            padding: 80px 0; /* Padding vertikal untuk setiap section */
+            text-align: center;
+        }
+
+        #hero-section {
+            background-color: #eaf4ff; /* Latar belakang terang untuk hero */
+            padding: 100px 0;
+        }
+
+        #hero-section h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #hero-section p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: #555;
+        }
+
+        #hero-section img {
+            margin: 40px auto; /* Menengahkan gambar */
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%; /* Agar responsif */
+            max-width: 600px; /* Batasi lebar maksimum */
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #3498db;
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px); /* Efek sedikit naik saat hover */
+        }
+
+        /* --- Key Features Section --- */
+        #key-features {
+            background-color: #ffffff;
+            padding-bottom: 40px; /* Lebih kecil karena ada jarak antar item */
+        }
+
+        #key-features h3 {
+            font-size: 2.2em;
+        }
+
+        #key-features > p { /* Target paragraf langsung di bawah h3 */
+            font-size: 1.1em;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Memungkinkan item turun ke baris baru */
+            gap: 30px; /* Jarak antar kolom dan baris */
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            width: 30%; /* Atau gunakan flex-basis */
+            min-width: 280px; /* Minimal lebar untuk setiap item */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .feature-item img {
+            width: 60px; /* Ukuran ikon */
+            height: 60px;
+            margin: 0 auto 20px auto;
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .feature-item h4 {
+            font-size: 1.4em;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            font-size: 0.95em;
+            color: #777;
+        }
+
+        /* --- Testimonials Section --- */
+        #testimonials {
+            background-color: #ecf0f1;
+            padding: 60px 0;
+        }
+
+        #testimonials h3 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+        }
+
+        blockquote {
+            background-color: #ffffff;
+            border-left: 5px solid #3498db;
+            margin: 30px auto;
+            padding: 25px 30px;
+            max-width: 700px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            text-align: left; /* Teks kutipan rata kiri */
+            font-style: italic;
+            color: #555;
+        }
+
+        blockquote p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        blockquote cite {
+            display: block;
+            text-align: right;
+            font-size: 0.9em;
+            color: #777;
+            font-style: normal;
+            margin-top: 15px;
+        }
+
+        /* --- Footer Styles --- */
+        footer {
+            background-color: #2c3e50; /* Warna gelap untuk footer */
+            color: #ecf0f1;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: auto; /* Mendorong footer ke bawah */
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: #ecf0f1;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: #3498db;
+        }
+
+        footer address {
+            font-style: normal; /* Menghilangkan italic default */
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header nav ul {
+                flex-direction: column;
+                margin-top: 20px;
+                gap: 10px;
+            }
+
+            #hero-section h2 {
+                font-size: 2em;
+            }
+
+            #hero-section p {
+                font-size: 1em;
+            }
+
+            .features-grid {
+                flex-direction: column;
+                align-items: center; /* Menengahkan item saat satu kolom */
+            }
+
+            .feature-item {
+                width: 90%; /* Lebih lebar di mobile */
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            nav a {
+                font-size: 1em;
+            }
+
+            .button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+
+            footer {
+                padding: 30px 0;
+            }
+        }
